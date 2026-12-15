@@ -1,0 +1,14 @@
+p2016s1 11L 12P 13C 14D 15C 16sl 17sc 18sd 19n2 20sc 21db 22dm 23aa 24ao 25ao 26ka 27gc 28gc 29cs 30cs 31kd 32ka 33ka 34em 35et 36C 37sd 38X 39C 40sl 41nt 42sl 43ad 44nc 45sd 46dp 47dm 48dt 49dt 50ao 51do 52gc 53gc 54go 55cr 56ct 57cs 58ki 59kd 60kd 61em 62kr 63ea 64ew 65ea
+p2016s2 11L 12X 13C 14C 15V 16nc 17nt 18nt 19n2 20sc 21dj 22dm 23ad 24aa 25aa 26gc 27gs 28gc 29ct 30cs 31ki 32kd 33em 34ew 35ef 36D 37V 38P 39L 40nc 41nc 42sd 43sd 44nt 45dm 46dp 47dt 48dm 49ad 50ao 51ao 52gm 53ga 54gs 55ct 56cs 57cf 58kr 59kd 60kr 61kd 62em 63et 64et 65em
+p2016s3 11L 12X 13P 14C 15D 16sc 17sc 18sd 19nt 20dp 21dm 22do 23ad 24aa 25ao 26go 27gc 28gc 29cb 30ct 31ka 32kd 33kd 34ew 35em 36D 37L 38C 39X 40sl 41sd 42nt 43nc 44n2 45kd 46sd 47dj 48dm 49ad 50nt 51aa 52aa 53gc 54gc 55gs 56cs 57cx 58cb 59kr 60ki 61kd 62eg 63eg 64ea 65em
+p2018s1 11aa 12ao 13aa 14sl 15cs 16cs 17dp 18gc 19gc 20et 21L 22C 23sd 24sc 25ka 26kd 27kd 28dp 29P 30dm 31et 32L 33P 34C 35n2 36ad 37ka 38kr 39cx 40do 41gc 42gm 43ew 44D 45nt 46na 47ad 48ao 49sc 50kd 51cr 52cf 53aa 54do 55dp 56gs 57gc 58eg 59ew 60D 61X 62V 63nc 64sc 65sd
+p2022s1 11V 12L 13nc 14nc 15sc 16dt 17db 18gc 19gc 20dm 21ct 22cr 23sl 24em 25D 26ao 27gc 28gc 29ki 30D 31P 32X 33sc 34dm 35kd 36C 37L 38na 39na 40dm 41ao 42ao 43gs 44cs 45C 46sl 47db 48P 49gc 50cf 51ka 52eg 53C 54n2 55sd 56dt 57ad 58ao 59aa 60cb 61ki 62kd 63kd 64kd 65em
+p2023s1 11L 12V 13X 14X 15L 16db 17db 18nt 19dm 20ew 21aa 22ao 23gc 24gs 25ct 26sl 27ka 28sc 29kr 30kr 31ga 32nc 33n2 34gc 35nt 36P 37V 38L 39aa 40ad 41ct 42cb 43cx 44nt 45ka 46n2 47sd 48sd 49sl 50sc 51et 52et 53ew 54et 55C 56db 57cf 58sc 59kr 60ew 61db 62ga 63gs 64aa 65ki
+p2024s1 11D 12cf 13ct 14kd 15et 16V 17aa 18aa 19gc 20kr 21sl 22db 23ad 24sd 25V 26dt 27go 28ka 29gn 30L 31nc 32nt 33P 34ki 35nt 36C 37cr 38cr 39ew 40gc 41gs 42gs 43X 44sc 45kd 46ga 47kd 48sc 49ao 50ao 51aa 52dj 53cx 54V 55L 56sd 57kr 58et 59sd 60n2 61dm 62nc 63db 64dm 65do
+p2016s1 1Gv 2Gv 3Gv 4Gq 5Gr 6Gq 7Gv 8Gr 9Gq 10Gq
+p2016s2 1Gv 2Gv 3Gv 4Gq 5Gq 10Gq
+p2016s3 1Gv 2Gv 3Gr 4Gq 5Gq 6Gr 7Gv 8Gr 9Gq 10Gq
+p2018s1 1Gv 2Gv 3Gq 4Gq 5Gq 6Gq 7Gq 8Gv 9Gq 10Gv
+p2022s1 1Gv 2Gq 3Gq 4Gr 5Gr 6Gv 7Gq 8Gr 9Gr 10Gr
+p2023s1 1Gv 2Gv 3Gq 4Gq 5Gr 6Gv 7Gr 8Gv 9Gq 10Gr
+p2024s1 1Gv 2Gr 3Gq 4Gq 5Gq 6Gv 7Gr 8Gq 9Gr 10Gq

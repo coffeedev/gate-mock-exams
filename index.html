@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GATE 2028 EC mock exam</title>
+<meta name="claude:search" content="A practice and mock-exam app for the GATE Electronics and Communication (EC) paper. Students study by syllabus topic with instant right/wrong feedback and step-by-step explanations, attempt ten timed 65-question mock exams with a GATE-style question palette and on-screen numeric keypad, and practise past-paper questions from 2016 to 2024 with official answer keys. Similar to a computer-based test simulator or question bank.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf0);--mute:light-dark(#5a6170,#9aa3b2);
+--line:light-dark(#dde2ea,#2a303b);--panel:light-dark(#f4f6f9,#171b22);--band:light-dark(#0b4f8a,#0b3a66);
+--acc:light-dark(#c1121f,#ff5a63);--ok:light-dark(#1d7a3a,#4cc26f);--okbg:light-dark(#e7f5ec,#12301d);--badbg:light-dark(#fdecee,#3a1418);
+--pur:light-dark(#6b3fa0,#a77ce0);--card:light-dark(#ffffff,#141820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--band)}:root[data-theme=dark] a{color:#7fb6ea}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(22px,3vw,30px)}h3{font-size:19px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header.top{background:var(--band);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;white-space:nowrap;color:#fff;text-decoration:none}
+nav.main{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav.main a{color:#dbe8f5;text-decoration:none;padding:10px 12px;border-radius:6px;white-space:nowrap;flex:none}
+nav.main a.on,nav.main a:hover{background:rgba(255,255,255,.14);color:#fff}
+.sync{font-size:13px;color:#cfe0f0;white-space:nowrap}
+main{padding:24px 0 64px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--band)}
+.btn.pri{background:var(--band);border-color:var(--band);color:#fff}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #f0b400;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel{background:var(--panel);border-radius:12px;padding:16px}
+.mute{color:var(--mute)}.small{font-size:14px}
+.big{font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--band)}
+.bar i.lo{background:var(--acc)}.bar i.hi{background:var(--ok)}
+.chip{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.chip.ok{background:var(--okbg);color:var(--ok);border-color:transparent}.chip.bad{background:var(--badbg);color:var(--acc);border-color:transparent}
+.hero{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;padding:8px 0 24px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+.stat{border-left:4px solid var(--band);padding:4px 12px}
+.stat b{display:block;font-size:28px;line-height:1.1}
+/* question */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.qhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.qtext{font-size:17px;line-height:1.65}
+.qimg{background:#fff;border-radius:8px;padding:8px;border:1px solid var(--line)}
+.qimg img{display:block;max-width:100%;height:auto;margin:0 auto}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px;background:var(--card)}
+.opt:hover{border-color:var(--band)}
+.opt input{margin-top:5px;width:18px;height:18px;flex:none}
+.opt .L{font-weight:700;flex:none}
+.opt.sel{border-color:var(--band);background:light-dark(#eef4fb,#152535)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--acc);background:var(--badbg)}
+.opts.letters{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opts.letters .opt{justify-content:center}
+.nat{margin-top:14px;max-width:320px}
+.nat input{width:100%;font-size:20px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);text-align:right;font-family:ui-monospace,Menlo,monospace}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.pad button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:18px}
+.pad button.w2{grid-column:span 2;font-size:15px}
+.verdict{margin-top:16px;border-radius:10px;padding:12px 14px;font-weight:600}
+.verdict.ok{background:var(--okbg);color:var(--ok)}.verdict.bad{background:var(--badbg);color:var(--acc)}.verdict.neu{background:var(--panel)}
+.expl{margin-top:12px;display:grid;gap:10px}
+.expl section{border-left:4px solid var(--line);padding:2px 0 2px 12px}
+.expl section.k1{border-color:var(--band)}.expl section.k2{border-color:#0b8a7a}.expl section.k3{border-color:var(--ok)}.expl section.k4{border-color:var(--acc)}
+.expl h4{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:600}
+.expl ol,.expl ul{margin:0;padding-left:20px}
+/* exam */
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+@media(max-width:900px){.exam{grid-template-columns:minmax(0,1fr)}.pal{position:fixed;inset:auto 0 0 0;max-height:70vh;overflow:auto;z-index:20;border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.3);transform:translateY(110%);transition:transform .2s}.pal.open{transform:none}}
+@media(prefers-reduced-motion:reduce){.pal{transition:none}}
+.exbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:12px}
+.timer{font:700 22px ui-monospace,Menlo,monospace;color:var(--band)}.timer.low{color:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tabs button{flex:none;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.tabs button.on{background:var(--band);border-color:var(--band);color:#fff}
+.pal{background:var(--panel);padding:14px;border-radius:12px;align-self:start}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,44px);gap:6px;margin:8px 0}
+.pq{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;position:relative}
+.pq.nv{background:var(--card)}.pq.na{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pq.an{background:var(--ok);color:#fff;border-color:var(--ok)}.pq.mr{background:var(--pur);color:#fff;border-radius:50%;border-color:var(--pur)}
+.pq.am{background:var(--pur);color:#fff;border-radius:50%;border-color:var(--pur)}.pq.am::after{content:"";position:absolute;right:2px;bottom:2px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid #fff}
+.pq.cur{outline:3px solid #f0b400;outline-offset:1px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px}
+.legend span{display:flex;gap:6px;align-items:center}.legend i{width:18px;height:18px;border-radius:4px;display:inline-block;flex:none}
+.exfoot{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:50;padding:16px}
+.modal .card{max-width:520px;width:100%}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+details.rv{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:var(--card)}
+details.rv summary{cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.notes li{margin:4px 0}
+.seclist{display:grid;gap:12px}
+.toprow{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.toprow{grid-template-columns:minmax(0,1fr) auto}.toprow .bar{grid-column:1/-1;order:3}}
+.loading{padding:60px 0;text-align:center}
+.pill-fab{display:none}
+@media(max-width:900px){.pill-fab{display:inline-flex}}
+select{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:6px 10px;font-size:16px}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+.katex{font-size:1.05em}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home">GATE 2028 · EC</a>
+  <nav class="main" id="nav">
+    <a href="#home" data-r="home">Home</a>
+    <a href="#study" data-r="study">Study by topic</a>
+    <a href="#mocks" data-r="mocks">Mock exams</a>
+    <a href="#past" data-r="past">Past papers</a>
+    <a href="#progress" data-r="progress">Progress</a>
+  </nav>
+  <span class="sync" id="sync"></span>
+</div></header>
+<main><div class="wrap" id="app"><div class="loading"><h2>Loading question banks…</h2><p class="mute" id="lp">Starting</p></div></div></main>
+<div id="modal"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
+<script>
+{
+const $ = (s, el = document) => el.querySelector(s);
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// question data is authored text with a few allowed tags
+const rich = s => esc(s).replace(/&lt;(\/?)(code|b|i|sub|sup)&gt;/g, '<$1$2>').replace(/&lt;br\s*\/?&gt;/g, '<br>');
+const L = 'ABCD';
+const KEY = 'gate28ec-v1';
+const D = {};            // data
+let ST = null;           // persisted state
+let PR = null;           // practice session (memory)
+let EX = null;           // running exam (mirrors ST.inprog)
+let timerId = null;
+
+function math(el) {
+  if (window.renderMathInElement) {
+    try { renderMathInElement(el, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false}); } catch (e) {}
+  }
+}
+
+/* ---------------- storage ---------------- */
+function blank() { return {v: 1, upd: 0, q: {}, att: {}, inprog: null}; }
+function loadLocal() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return s; } catch (e) {}
+  return blank();
+}
+let dbRef = null, dbBusy = false, dbDirty = false, dbTimer = null;
+function save(now) {
+  ST.upd = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {}
+  dbDirty = true;
+  clearTimeout(dbTimer);
+  dbTimer = setTimeout(pushDb, now ? 50 : 4000);
+}
+async function pushDb() {
+  if (!dbRef || dbBusy || !dbDirty) return;
+  dbBusy = true; dbDirty = false;
+  try { await dbRef.set({json: JSON.stringify(ST), upd: ST.upd}); setSync('Progress synced to your account'); }
+  catch (e) { setSync('Saved in this browser'); }
+  dbBusy = false;
+  if (dbDirty) pushDb();
+}
+function setSync(t) { $('#sync').textContent = t; }
+function merge(a, b) {
+  // newest file wins; per-question stats keep the record with more attempts; attempts are unioned by time
+  const [nw, ol] = (a.upd || 0) >= (b.upd || 0) ? [a, b] : [b, a];
+  const out = JSON.parse(JSON.stringify(nw));
+  out.q = out.q || {}; out.att = out.att || {};
+  for (const [k, v] of Object.entries(ol.q || {})) if (!out.q[k] || (out.q[k].n || 0) < (v.n || 0)) out.q[k] = v;
+  for (const [k, list] of Object.entries(ol.att || {})) {
+    const have = new Set((out.att[k] || []).map(x => x.t));
+    out.att[k] = (out.att[k] || []).concat(list.filter(x => !have.has(x.t))).sort((x, y) => x.t - y.t).slice(-8);
+  }
+  return out;
+}
+async function connectDb() {
+  if (!window.claude || !claude.use) { setSync('Saved in this browser'); return; }
+  try {
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if (!db || !user) { setSync('Saved in this browser'); return; }
+    const id = await user.id();
+    if (!id) { setSync('Saved in this browser'); return; }
+    const ref = db.doc('data/users/' + id + '/progress');
+    const snap = await ref.get();
+    if (snap.exists) {
+      const d = snap.data();
+      try { const remote = JSON.parse(d.json); if (remote && remote.v === 1) { ST = merge(ST, remote); try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} } } catch (e) {}
+    }
+    dbRef = ref;
+    setSync('Progress synced to your account');
+    if (!EX) route();
+    dbDirty = true; pushDb();
+  } catch (e) { setSync('Saved in this browser'); }
+}
+
+/* ---------------- data loading ---------------- */
+async function getJSON(name) {
+  const r = await fetch('data/' + name);
+  if (!r.ok) throw new Error(name + ' ' + r.status);
+  const reader = r.body.getReader(); let got = 0; const chunks = [];
+  for (;;) { const {done, value} = await reader.read(); if (done) break; chunks.push(value); got += value.length; prog[name] = got; showProg(); }
+  const all = new Uint8Array(got); let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
+  return JSON.parse(new TextDecoder().decode(all));
+}
+const prog = {};
+function showProg() { const t = Object.values(prog).reduce((a, b) => a + b, 0); const el = $('#lp'); if (el) el.textContent = (t / 1024).toFixed(0) + ' KB received'; }
+
+async function init() {
+  ST = loadLocal();
+  try {
+    const [topics, bank, mocks, past] = await Promise.all(['topics.json', 'bank.json', 'mocks.json', 'past.json'].map(getJSON));
+    D.topics = topics.topics; D.order = topics.order; D.bank = bank; D.mocks = mocks; D.past = past;
+  } catch (e) {
+    app.innerHTML = '<div class="loading"><h2>Could not load the question banks</h2><p class="mute">' + esc(e.message) + '</p></div>'; return;
+  }
+  D.byId = new Map();
+  for (const q of D.bank) D.byId.set(q.id, q);
+  for (const q of D.past) D.byId.set(q.id, q);
+  for (const m of D.mocks) for (const q of m.questions) D.byId.set(q.id, q);
+  D.years = [...new Set(D.past.map(p => p.src))];
+  if (ST.inprog) EX = ST.inprog;
+  window.addEventListener('hashchange', route);
+  route();
+  connectDb();
+}
+
+/* ---------------- helpers ---------------- */
+const secName = s => s === 'mixed' ? 'Mixed' : (D.topics[s]?.name || s);
+const topName = (s, t) => D.topics[s]?.topics[t]?.name || t;
+function fmt(x) { if (typeof x !== 'number') return x; const a = Math.abs(x); return a !== 0 && (a >= 1e6 || a < 1e-3) ? x.toExponential(3) : String(+x.toFixed(4)); }
+function typeLabel(q) { return {mcq: 'MCQ', msq: 'MSQ', nat: 'NAT'}[q.type]; }
+function negOf(q) { return q.type === 'mcq' ? +(q.marks / 3).toFixed(2) : 0; }
+function isPast(q) { return !!q.img; }
+function qStat(id) { return ST.q[id] || {n: 0, c: 0}; }
+
+function grade(q, r) {
+  if (isPast(q) && q.key.dropped) return {st: 'dropped', m: q.marks};
+  if (r == null || r === '') return {st: 'blank', m: 0};
+  let ok = false;
+  if (isPast(q)) {
+    if (q.type === 'mcq') ok = q.key.accept.includes(r);
+    else if (q.type === 'msq') ok = q.key.accept_sets.includes([...r].sort().join(''));
+    else { const v = parseFloat(r); ok = isFinite(v) && q.key.ranges.some(([a, b]) => v >= a - 1e-9 && v <= b + 1e-9); }
+  } else {
+    if (q.type === 'mcq') ok = r === q.ans;
+    else if (q.type === 'msq') ok = [...r].sort().join('') === q.ans;
+    else { const v = parseFloat(r); ok = isFinite(v) && Math.abs(v - q.ans) <= q.tol + 1e-9; }
+  }
+  return ok ? {st: 'correct', m: q.marks} : {st: 'wrong', m: -negOf(q)};
+}
+function answerText(q) {
+  if (isPast(q)) {
+    if (q.key.dropped) return 'Question dropped by IIT (marks to all)';
+    if (q.type === 'nat') return q.key.ranges.map(([a, b]) => a === b ? fmt(a) : fmt(a) + ' to ' + fmt(b)).join(' or ');
+    if (q.type === 'msq') return q.key.accept_sets.map(s => s.split('').join(', ')).join(' or ');
+    return q.key.accept.join(' or ');
+  }
+  if (q.type === 'nat') return fmt(q.ans) + (q.tol ? ' (accepted range ' + fmt(q.ans - q.tol) + ' to ' + fmt(q.ans + q.tol) + ')' : '');
+  if (q.type === 'msq') return q.ans.split('').join(', ');
+  return q.ans;
+}
+function record(q, res) {
+  if (res.st === 'blank' || res.st === 'dropped') return;
+  const s = ST.q[q.id] || {n: 0, c: 0};
+  s.n++; if (res.st === 'correct') s.c++; s.l = res.st === 'correct' ? 1 : 0; s.t = Date.now();
+  ST.q[q.id] = s;
+}
+function poolFor(sec, topic, src) {
+  const a = [];
+  if (src !== 'past') for (const q of D.bank) if (q.sec === sec && (!topic || q.topic === topic)) a.push(q);
+  if (src !== 'orig') for (const q of D.past) if (q.sec === sec && (!topic || q.topic === topic) && !q.key.dropped) a.push(q);
+  return a;
+}
+function acc(list) { let n = 0, c = 0; for (const q of list) { const s = ST.q[q.id]; if (s) { n++; c += s.l ? 1 : 0; } } return {n, c, p: n ? c / n : null}; }
+function barHTML(p) { if (p == null) return '<div class="bar"><i style="width:0"></i></div>'; const cls = p < .5 ? 'lo' : p >= .75 ? 'hi' : ''; return `<div class="bar" role="img" aria-label="${Math.round(p * 100)}% correct"><i class="${cls}" style="width:${Math.max(3, p * 100)}%"></i></div>`; }
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* ---------------- question rendering ---------------- */
+function qBodyHTML(q, resp, opts = {}) {
+  const lock = opts.lock, show = opts.show; // show: reveal correctness
+  let h = '';
+  if (isPast(q)) h += `<div class="qimg"><img data-img="${esc(q.img)}" alt="Question ${esc(q.paperq || q.qno)} from ${esc(q.src)}" loading="lazy"></div>`;
+  else h += `<div class="qtext">${rich(q.q)}</div>`;
+  if (q.type === 'mcq' || q.type === 'msq') {
+    const multi = q.type === 'msq';
+    const chosen = resp || '';
+    const corr = show ? correctLetters(q) : '';
+    h += `<div class="opts${isPast(q) ? ' letters' : ''}" role="${multi ? 'group' : 'radiogroup'}">`;
+    for (let i = 0; i < 4; i++) {
+      const l = L[i], sel = chosen.includes(l);
+      let cls = sel ? ' sel' : '';
+      if (show) { if (corr.includes(l)) cls += ' right'; else if (sel) cls += ' wrong'; }
+      h += `<label class="opt${cls}"><input type="${multi ? 'checkbox' : 'radio'}" name="opt" value="${l}" ${sel ? 'checked' : ''} ${lock ? 'disabled' : ''}><span class="L">(${l})</span>${isPast(q) ? '' : `<span>${rich(q.opts[i])}</span>`}</label>`;
+    }
+    h += '</div>';
+    if (multi && !lock) h += '<p class="note">Multiple select: one or more options may be correct. No negative marks.</p>';
+  } else {
+    h += `<div class="nat"><label class="small mute" for="natin">Your numeric answer</label><input id="natin" inputmode="none" autocomplete="off" ${opts.typing ? '' : 'readonly'} value="${esc(resp || '')}" ${lock ? 'disabled' : ''}>`;
+    if (!lock) h += `<div class="pad" id="pad">${['7', '8', '9', '⌫', '4', '5', '6', '-', '1', '2', '3', '.', '0'].map(k => `<button type="button" data-k="${k}" aria-label="${k === '⌫' ? 'Backspace' : k === '-' ? 'Minus' : k}">${k}</button>`).join('')}<button type="button" class="w2" data-k="CLR">Clear all</button><button type="button" data-k="←" aria-label="Move left">←</button></div>`;
+    h += '</div>';
+  }
+  return h;
+}
+function correctLetters(q) {
+  if (isPast(q)) { if (q.key.dropped) return ''; return q.type === 'mcq' ? q.key.accept.join('') : q.key.accept_sets[0]; }
+  return q.ans;
+}
+function bindInputs(el, getResp, setResp) {
+  el.querySelectorAll('.opt input').forEach(inp => inp.addEventListener('change', () => {
+    let v;
+    if (inp.type === 'radio') v = inp.value;
+    else v = [...el.querySelectorAll('.opt input:checked')].map(i => i.value).sort().join('');
+    el.querySelectorAll('.opt').forEach(o => o.classList.toggle('sel', o.querySelector('input').checked));
+    setResp(v);
+  }));
+  const ni = $('#natin', el);
+  if (ni) {
+    ni.addEventListener('input', () => { ni.value = ni.value.replace(/[^0-9.\-]/g, ''); setResp(ni.value); });
+    const pad = $('#pad', el);
+    if (pad) pad.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const k = b.dataset.k; let v = ni.value;
+      if (k === '⌫' || k === '←') v = v.slice(0, -1);
+      else if (k === 'CLR') v = '';
+      else if (k === '-') v = v.startsWith('-') ? v.slice(1) : '-' + v;
+      else if (k === '.') { if (!v.includes('.')) v += v === '' || v === '-' ? '0.' : '.'; }
+      else if (v.replace(/[-.]/g, '').length < 12) v += k;
+      ni.value = v; setResp(v);
+    });
+  }
+}
+function explHTML(q) {
+  if (isPast(q)) {
+    const t = D.topics[q.sec]?.topics[q.topic];
+    let h = `<div class="expl"><section class="k1"><h4>Official answer key</h4><div>${esc(answerText(q))}</div></section>`;
+    h += `<section class="k2"><h4>Topic: ${esc(secName(q.sec))} › ${esc(topName(q.sec, q.topic))}</h4><div>How to approach questions on this topic:</div><ul class="notes">${(t?.notes || []).map(n => `<li>${rich(n)}</li>`).join('')}</ul></section>`;
+    h += `<section class="k4"><h4>Reading the question</h4><div>Underline what is asked (value, ratio, region, which statements), note the units and rounding, and check whether it is MCQ, MSQ or NAT before solving.</div></section>`;
+    h += `<p class="note">Source: ${esc(q.src)}, Q.${esc(q.paperq)}. A worked solution for this past-paper question has not been written yet; the key is the official one.</p></div>`;
+    return h;
+  }
+  let h = '<div class="expl">';
+  h += `<section class="k1"><h4>Correct answer</h4><div>${esc(answerText(q))}</div></section>`;
+  if (q.read) h += `<section class="k2"><h4>How to read this question</h4><div>${rich(q.read)}</div></section>`;
+  if (q.concept) h += `<section class="k3"><h4>Concept</h4><div>${rich(q.concept)}</div></section>`;
+  if (q.steps?.length) h += `<section class="k3"><h4>Solution</h4><ol>${q.steps.map(s => `<li>${rich(s)}</li>`).join('')}</ol></section>`;
+  if (q.trap) h += `<section class="k4"><h4>Common trap</h4><div>${rich(q.trap)}</div></section>`;
+  return h + '</div>';
+}
+function qMeta(q) {
+  const neg = negOf(q);
+  return `<span class="chip">${typeLabel(q)}</span> <span class="chip">+${q.marks}${neg ? ' / −' + neg : ''}</span> <span class="chip">${esc(secName(q.sec))}</span> <span class="chip">${esc(q.src || 'Original')}</span>`;
+}
+
+/* ---------------- router ---------------- */
+function route() {
+  if (!D.bank) return;
+  const h = (location.hash || '#home').slice(1);
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', h.startsWith(a.dataset.r)));
+  if (h !== 'exam') stopTimer();
+  if (h === 'exam') return EX ? viewExam() : (location.hash = 'mocks');
+  if (h === 'study') return viewStudy();
+  if (h.startsWith('topic-')) { const [, s, ...t] = h.split('-'); return viewTopic(s, t.join('-')); }
+  if (h === 'practice') return PR ? viewPractice() : (location.hash = 'study');
+  if (h === 'mocks') return viewMocks();
+  if (h === 'past') return viewPast();
+  if (h === 'result') return viewResult();
+  if (h === 'progress') return viewProgress();
+  return viewHome();
+}
+function render(html) { app.innerHTML = html; math(app); hydrate(app); window.scrollTo(0, 0); }
+const packs = {};
+function hydrate(el) {
+  el.querySelectorAll('img[data-img]').forEach(im => {
+    const path = im.dataset.img, y = path.slice(4, 8);
+    packs[y] = packs[y] || fetch('data/img-' + y + '.json').then(r => r.json()).catch(() => ({}));
+    packs[y].then(p => { if (p[path]) im.src = p[path]; else im.alt = 'Image could not be loaded'; });
+  });
+}
+
+/* ---------------- views ---------------- */
+function viewHome() {
+  const tried = Object.keys(ST.q).length, right = Object.values(ST.q).filter(s => s.l).length;
+  const mocksDone = Object.entries(ST.att).filter(([k]) => k.startsWith('mock')).reduce((a, [, l]) => a + l.length, 0);
+  const sample = D.bank.find(q => q.tpl === 's_nyquist') || D.bank[0];
+  render(`
+  <section class="hero">
+    <div>
+      <h1>Learn to read every GATE EC question before you solve it.</h1>
+      <p>Each answer is marked right or wrong straight away, with how to read the question, the concept, the worked steps and the usual trap.</p>
+      <div class="row" style="margin-top:16px">
+        <a class="btn pri" href="#mocks">Take a full mock (3 h)</a>
+        <a class="btn" href="#study">Study by topic</a>
+        <button class="btn ghost" id="quick">Quick 10-question drill</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>${tried}</b><span class="small mute">questions tried</span></div>
+        <div class="stat"><b>${tried ? Math.round(right / tried * 100) + '%' : '–'}</b><span class="small mute">correct on last try</span></div>
+        <div class="stat"><b>${mocksDone}</b><span class="small mute">mocks and timed papers</span></div>
+      </div>
+      ${EX ? `<div class="panel"><b>You have an exam in progress.</b> <a class="btn pri" href="#exam" style="margin-left:8px">Resume ${esc(EX.title)}</a></div>` : ''}
+    </div>
+    <div class="qcard" id="demo">
+      <div class="qhead"><b>Try one</b><span>${qMeta(sample)}</span></div>
+      ${qBodyHTML(sample, '', {typing: true})}
+      <div class="row" style="margin-top:12px"><button class="btn pri" id="dchk">Check answer</button></div>
+      <div id="dout"></div>
+    </div>
+  </section>
+  <section>
+    <h2>What's inside</h2>
+    <div class="grid">
+      <div class="card"><h3>${D.bank.length} original questions</h3><p class="mute">Written for the GATE 2027 EC syllabus, grouped into ${D.order.reduce((a, s) => a + Object.keys(D.topics[s].topics).length, 0)} topics, each with a full explanation.</p></div>
+      <div class="card"><h3>10 full mock exams</h3><p class="mute">65 questions, 100 marks, 3-hour timer, GA + EC sections, MCQ/MSQ/NAT, −⅓ / −⅔ on wrong MCQs only, on-screen keypad for NAT.</p></div>
+      <div class="card"><h3>${D.past.length} past-paper questions</h3><p class="mute">${D.years.map(esc).join(', ')} — shown exactly as printed, with the official keys, tagged to syllabus topics.</p></div>
+    </div>
+  </section>`);
+  let dr = '';
+  bindInputs($('#demo'), () => dr, v => dr = v);
+  $('#dchk').onclick = () => { const res = grade(sample, dr); $('#dout').innerHTML = verdictHTML(res) + explHTML(sample); math($('#dout')); };
+  $('#quick').onclick = () => { const pool = shuffle(D.bank.filter(q => q.sec !== 'ga')).slice(0, 10); startPractice('Quick drill', pool); };
+}
+function verdictHTML(res) {
+  if (res.st === 'correct') return '<div class="verdict ok">✓ Correct</div>';
+  if (res.st === 'wrong') return '<div class="verdict bad">✗ Not correct — compare with the answer below</div>';
+  if (res.st === 'dropped') return '<div class="verdict neu">This question was dropped in the official key (marks to all).</div>';
+  return '<div class="verdict neu">No answer given — here is the solution.</div>';
+}
+
+function viewStudy() {
+  let h = '<h1>Study by topic</h1><p class="mute">Topics follow the GATE 2027 EC syllabus. Bars show how many of the questions you have tried you got right on your last attempt.</p><div class="seclist">';
+  for (const s of D.order) {
+    const sec = D.topics[s];
+    const all = poolFor(s, null, 'all'); const a = acc(all);
+    h += `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(sec.name)}</h2><span class="mute small">${all.length} questions · ${a.n} tried${a.p != null ? ' · ' + Math.round(a.p * 100) + '% correct' : ''}</span></div>`;
+    for (const [tk, t] of Object.entries(sec.topics)) {
+      const p = poolFor(s, tk, 'all'), ap = acc(p);
+      h += `<div class="toprow"><a href="#topic-${s}-${tk}"><b>${esc(t.name)}</b></a>${barHTML(ap.p)}<span class="small mute">${p.length} Q${ap.n ? ' · ' + ap.n + ' tried' : ''}</span></div>`;
+    }
+    h += '</div>';
+  }
+  render(h + '</div>');
+}
+
+function viewTopic(s, tk) {
+  const t = D.topics[s]?.topics[tk];
+  if (!t) { location.hash = 'study'; return; }
+  const orig = poolFor(s, tk, 'orig'), past = poolFor(s, tk, 'past');
+  const syl = '';
+  render(`<p><a href="#study">← All topics</a></p>
+  <h1>${esc(t.name)}</h1><p class="mute">${esc(D.topics[s].name)} · ${orig.length} original · ${past.length} past-paper questions</p>
+  <div class="hero" style="align-items:start">
+    <div class="panel"><h3>Key ideas and how to read these questions</h3><ul class="notes">${t.notes.map(n => `<li>${rich(n)}</li>`).join('')}</ul></div>
+    <div class="card"><h3>Practise this topic</h3>
+      <div class="row"><label>Source <select id="src"><option value="all">Original + past papers</option><option value="orig">Original only</option><option value="past">Past papers only</option></select></label>
+      <label>Questions <select id="cnt"><option>10</option><option>20</option><option value="999">All</option></select></label>
+      <label>Order <select id="ord"><option value="new">Not tried first</option><option value="wrong">Got wrong first</option><option value="rand">Random</option></select></label></div>
+      <div class="row" style="margin-top:12px"><button class="btn pri" id="go">Start practice</button></div>
+      <p class="note">You get instant right/wrong feedback and the full explanation after every question.</p>
+    </div>
+  </div>`);
+  $('#go').onclick = () => {
+    let pool = poolFor(s, tk, $('#src').value); const ord = $('#ord').value;
+    shuffle(pool);
+    if (ord === 'new') pool.sort((a, b) => (qStat(a.id).n ? 1 : 0) - (qStat(b.id).n ? 1 : 0));
+    if (ord === 'wrong') pool.sort((a, b) => ((ST.q[a.id] && !ST.q[a.id].l) ? 0 : 1) - ((ST.q[b.id] && !ST.q[b.id].l) ? 0 : 1));
+    if (!pool.length) return;
+    startPractice(t.name, pool.slice(0, +$('#cnt').value));
+  };
+}
+
+function startPractice(title, qs) {
+  PR = {title, qs: qs.map(q => q.id), i: 0, resp: {}, done: {}};
+  location.hash = 'practice'; if (location.hash === '#practice') viewPractice();
+}
+function viewPractice() {
+  const q = D.byId.get(PR.qs[PR.i]);
+  const done = PR.done[q.id];
+  const right = Object.values(PR.done).filter(r => r.st === 'correct').length, n = Object.keys(PR.done).length;
+  render(`<div class="row" style="justify-content:space-between"><div><a href="#study">← Topics</a> · <b>${esc(PR.title)}</b></div><span class="mute">Question ${PR.i + 1} of ${PR.qs.length} · ${right}/${n} correct</span></div>
+  <div class="qcard" style="margin-top:12px" id="qc">
+    <div class="qhead"><b>Q${PR.i + 1}</b><span>${qMeta(q)}</span></div>
+    ${qBodyHTML(q, PR.resp[q.id], {lock: !!done, show: !!done, typing: true})}
+    <div id="out">${done ? verdictHTML(done) + explHTML(q) : ''}</div>
+    <div class="exfoot">
+      <button class="btn" id="prev" ${PR.i ? '' : 'disabled'}>← Previous</button>
+      <div class="row">${done ? '' : '<button class="btn pri" id="chk">Check answer</button>'}<button class="btn ${done ? 'pri' : ''}" id="next">${PR.i + 1 < PR.qs.length ? 'Next →' : 'Finish'}</button></div>
+    </div>
+  </div>`);
+  if (!done) bindInputs($('#qc'), () => PR.resp[q.id], v => PR.resp[q.id] = v);
+  const chk = $('#chk');
+  if (chk) chk.onclick = () => { const res = grade(q, PR.resp[q.id]); PR.done[q.id] = res; record(q, res); save(); viewPractice(); setTimeout(() => $('#out')?.scrollIntoView({behavior: 'smooth', block: 'start'}), 50); };
+  $('#prev').onclick = () => { PR.i--; viewPractice(); };
+  $('#next').onclick = () => {
+    if (PR.i + 1 < PR.qs.length) { PR.i++; viewPractice(); return; }
+    const r = Object.values(PR.done).filter(x => x.st === 'correct').length;
+    render(`<h1>Practice finished</h1><p class="big">${r} / ${PR.qs.length}</p><p class="mute">correct in ${esc(PR.title)}</p>
+      <div class="row"><button class="btn pri" id="again">Review these questions</button><a class="btn" href="#study">Back to topics</a><a class="btn" href="#progress">See progress</a></div>`);
+    $('#again').onclick = () => { PR.i = 0; viewPractice(); };
+  };
+}
+
+/* ---------------- mocks & past papers ---------------- */
+function bestOf(id) { const l = ST.att[id] || []; return l.length ? Math.max(...l.map(a => a.score)) : null; }
+function viewMocks() {
+  let h = `<h1>Full-length mock exams</h1>
+  <div class="panel"><b>Pattern (same as GATE EC):</b> 65 questions · 100 marks · 3 hours. General Aptitude: 10 questions (15 marks). Engineering Mathematics + EC subjects: 55 questions (85 marks). Question types MCQ, MSQ and NAT. Wrong MCQ: −⅓ (1-mark) or −⅔ (2-mark). No negative marks for MSQ or NAT. NAT answers are entered with the on-screen keypad. The timer pauses if you close the page, and your answers are kept.</div>
+  <div class="grid" style="margin-top:16px">`;
+  for (const m of D.mocks) {
+    const b = bestOf(m.id), n = (ST.att[m.id] || []).length, cur = EX && EX.id === m.id;
+    h += `<div class="card"><h3>${esc(m.title)}</h3><p class="mute small">${n ? `${n} attempt${n > 1 ? 's' : ''} · best ${b.toFixed(2)} / 100` : 'Not attempted yet'}</p>
+    <div class="row">${cur ? '<a class="btn pri" href="#exam">Resume</a>' : `<button class="btn pri" data-start="${m.id}">${n ? 'Retake' : 'Start'}</button>`}${n ? `<button class="btn" data-res="${m.id}">Last result</button>` : ''}</div></div>`;
+  }
+  render(h + '</div>');
+  app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => confirmStart('mock', b.dataset.start));
+  app.querySelectorAll('[data-res]').forEach(b => b.onclick = () => { ST.lastRes = {id: b.dataset.res, t: ST.att[b.dataset.res].slice(-1)[0].t}; location.hash = 'result'; });
+}
+function viewPast() {
+  let h = `<h1>Past papers</h1><p class="mute">Questions are shown exactly as printed in the official papers, with the official answer keys. Questions that were dropped in the key give marks to all. Practise with instant feedback, or sit the paper under the 3-hour timer.</p><div class="grid">`;
+  for (const src of D.years) {
+    const qs = D.past.filter(p => p.src === src);
+    const id = 'past-' + qs[0].year + '-' + qs[0].set;
+    const b = bestOf(id), n = (ST.att[id] || []).length;
+    const missing = 65 - qs.length;
+    h += `<div class="card"><h3>${esc(src)}</h3><p class="small mute">${qs.length} questions${missing ? ` (${missing} could not be extracted)` : ''} · ${n ? 'best ' + b.toFixed(2) : 'not sat yet'}</p>
+      <div class="row"><button class="btn" data-pr="${esc(src)}">Practise with feedback</button><button class="btn pri" data-start="${id}">Timed paper</button></div></div>`;
+  }
+  render(h + '</div><p class="note">Papers for 2015, 2017, 2019, 2020 and 2021 are scanned images without a readable answer-key layer, so they are not included yet.</p>');
+  app.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => startPractice(b.dataset.pr, D.past.filter(p => p.src === b.dataset.pr)));
+  app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => confirmStart('past', b.dataset.start));
+}
+function examQuestions(kind, id) {
+  if (kind === 'mock') { const m = D.mocks.find(x => x.id === id); return {title: m.title, qs: m.questions}; }
+  const [, y, s] = id.split('-');
+  const qs = D.past.filter(p => p.year === +y && p.set === +s);
+  return {title: qs[0].src, qs};
+}
+function modal(html) { $('#modal').innerHTML = `<div class="modal" role="dialog" aria-modal="true"><div class="card">${html}</div></div>`; return $('#modal'); }
+function closeModal() { $('#modal').innerHTML = ''; }
+function confirmStart(kind, id) {
+  const {title, qs} = examQuestions(kind, id);
+  const total = qs.reduce((a, q) => a + q.marks, 0);
+  const warn = EX ? `<p class="verdict bad">Starting this will discard your unfinished ${esc(EX.title)}.</p>` : '';
+  const m = modal(`<h2>${esc(title)}</h2><p>${qs.length} questions · ${total} marks · 3 hours.</p>
+    <ul class="small"><li>Use <b>Save &amp; Next</b> to save an answer; <b>Mark for Review &amp; Next</b> flags it (a marked answer is still evaluated).</li><li>Switch between General Aptitude and the EC section at any time with the tabs.</li><li>The palette colours: grey not visited, red not answered, green answered, purple marked for review.</li><li>The exam submits itself when the timer reaches zero.</li></ul>${warn}
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="mc">Cancel</button><button class="btn pri" id="mg">Begin</button></div>`);
+  $('#mc', m).onclick = closeModal;
+  $('#mg', m).onclick = () => {
+    closeModal();
+    EX = {kind, id, title, qids: qs.map(q => q.id), cur: 0, resp: {}, mark: {}, seen: {}, left: 3 * 3600, start: Date.now()};
+    ST.inprog = EX; save(true);
+    location.hash = 'exam'; if (location.hash === '#exam') viewExam();
+  };
+}
+
+/* ---------------- exam ---------------- */
+function stopTimer() { clearInterval(timerId); timerId = null; }
+function hms(s) { s = Math.max(0, Math.floor(s)); return [s / 3600, s % 3600 / 60, s % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':'); }
+function palState(id) {
+  const a = EX.resp[id] != null && EX.resp[id] !== '', m = EX.mark[id];
+  if (m) return a ? 'am' : 'mr';
+  if (a) return 'an';
+  return EX.seen[id] ? 'na' : 'nv';
+}
+function viewExam() {
+  const qs = EX.qids.map(id => D.byId.get(id));
+  const q = qs[EX.cur]; EX.seen[q.id] = 1;
+  const gaIdx = qs.map((x, i) => x.sec === 'ga' ? i : -1).filter(i => i >= 0);
+  const secGA = q.sec === 'ga';
+  const counts = {an: 0, na: 0, nv: 0, mr: 0, am: 0}; qs.forEach(x => counts[palState(x.id)]++);
+  const palItems = qs.map((x, i) => ({x, i})).filter(o => (o.x.sec === 'ga') === secGA);
+  render(`<div class="exbar"><div class="row" style="justify-content:space-between">
+      <b>${esc(EX.title)}</b>
+      <div class="row"><span class="mute small">Time left</span><span class="timer" id="tm">${hms(EX.left)}</span></div>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:8px">
+      <div class="tabs"><button class="${secGA ? 'on' : ''}" id="tga">General Aptitude</button><button class="${secGA ? '' : 'on'}" id="tec">Electronics &amp; Communication</button></div>
+      <button class="btn pill-fab" id="palbtn">Question palette</button>
+    </div></div>
+  <div class="exam">
+    <div class="qcard" id="qc">
+      <div class="qhead"><b>Question ${EX.cur + 1}</b><span><span class="chip">${typeLabel(q)}</span> <span class="chip">+${q.marks}${negOf(q) ? ' / −' + negOf(q) : ' / no negative'}</span></span></div>
+      ${qBodyHTML(q, EX.resp[q.id], {})}
+      <div class="exfoot">
+        <div class="row"><button class="btn" id="mrk">Mark for Review &amp; Next</button><button class="btn" id="clr">Clear Response</button></div>
+        <div class="row"><button class="btn" id="bk" ${EX.cur ? '' : 'disabled'}>← Back</button><button class="btn pri" id="sn">Save &amp; Next</button></div>
+      </div>
+    </div>
+    <aside class="pal" id="pal">
+      <div class="row" style="justify-content:space-between"><b>${secGA ? 'General Aptitude' : 'EC section'}</b><button class="btn ghost pill-fab" id="palx" aria-label="Close palette">✕</button></div>
+      <div class="legend">
+        <span><i style="background:var(--ok)"></i>${counts.an} Answered</span><span><i style="background:var(--acc)"></i>${counts.na} Not answered</span>
+        <span><i style="border:1px solid var(--line)"></i>${counts.nv} Not visited</span><span><i style="background:var(--pur);border-radius:50%"></i>${counts.mr} Marked</span>
+        <span style="grid-column:1/-1"><i style="background:var(--pur);border-radius:50%;box-shadow:inset -5px -5px 0 -2px var(--ok)"></i>${counts.am} Answered &amp; marked (evaluated)</span>
+      </div>
+      <div class="pgrid">${palItems.map(o => `<button class="pq ${palState(o.x.id)}${o.i === EX.cur ? ' cur' : ''}" data-i="${o.i}" aria-label="Question ${o.i + 1}">${o.i + 1}</button>`).join('')}</div>
+      <button class="btn acc" id="sub" style="width:100%">Submit exam</button>
+    </aside>
+  </div>`);
+  let pending = EX.resp[q.id] ?? '';
+  bindInputs($('#qc'), () => pending, v => pending = v);
+  const commit = () => { if (pending === '' || pending == null) delete EX.resp[q.id]; else EX.resp[q.id] = pending; };
+  const go = i => { EX.cur = Math.max(0, Math.min(qs.length - 1, i)); ST.inprog = EX; save(); viewExam(); };
+  $('#sn').onclick = () => { commit(); delete EX.mark[q.id]; go(EX.cur + 1); };
+  $('#mrk').onclick = () => { commit(); EX.mark[q.id] = 1; go(EX.cur + 1); };
+  $('#clr').onclick = () => { pending = ''; delete EX.resp[q.id]; ST.inprog = EX; save(); viewExam(); };
+  $('#bk').onclick = () => go(EX.cur - 1);
+  app.querySelectorAll('.pq').forEach(b => b.onclick = () => go(+b.dataset.i));
+  $('#tga').onclick = () => go(gaIdx[0] ?? 0);
+  $('#tec').onclick = () => go(qs.findIndex(x => x.sec !== 'ga'));
+  $('#palbtn').onclick = () => $('#pal').classList.add('open');
+  $('#palx').onclick = () => $('#pal').classList.remove('open');
+  $('#sub').onclick = () => {
+    const c = {an: 0, na: 0, nv: 0, mr: 0, am: 0}; qs.forEach(x => c[palState(x.id)]++);
+    const m = modal(`<h2>Submit the exam?</h2><table><tr><td>Answered</td><td class="n">${c.an + c.am}</td></tr><tr><td>Not answered</td><td class="n">${c.na + c.mr}</td></tr><tr><td>Not visited</td><td class="n">${c.nv}</td></tr><tr><td>Time left</td><td class="n">${hms(EX.left)}</td></tr></table>
+      <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="mc">Keep going</button><button class="btn acc" id="mg">Submit</button></div>`);
+    $('#mc', m).onclick = closeModal;
+    $('#mg', m).onclick = () => { closeModal(); finishExam(); };
+  };
+  if (!timerId) {
+    let last = Date.now();
+    timerId = setInterval(() => {
+      const now = Date.now(); EX.left -= (now - last) / 1000; last = now;
+      const t = $('#tm'); if (t) { t.textContent = hms(EX.left); t.classList.toggle('low', EX.left < 600); }
+      if (Math.floor(EX.left) % 15 === 0) { ST.inprog = EX; try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} }
+      if (EX.left <= 0) { stopTimer(); finishExam(true); }
+    }, 1000);
+  }
+}
+function scoreExam(ex) {
+  const qs = ex.qids.map(id => D.byId.get(id));
+  let score = 0, max = 0; const by = {};
+  const rows = qs.map(q => {
+    const r = grade(q, ex.resp[q.id]); score += r.m; max += q.marks;
+    const k = q.sec; by[k] = by[k] || {n: 0, c: 0, w: 0, b: 0, m: 0, max: 0};
+    const b = by[k]; b.n++; b.max += q.marks; b.m += r.m;
+    if (r.st === 'correct' || r.st === 'dropped') b.c++; else if (r.st === 'wrong') b.w++; else b.b++;
+    return {q, r};
+  });
+  return {score: +score.toFixed(2), max, by, rows};
+}
+function finishExam(auto) {
+  stopTimer();
+  const ex = EX; const s = scoreExam(ex);
+  for (const {q, r} of s.rows) record(q, r);
+  const att = {t: Date.now(), score: s.score, max: s.max, used: Math.round(3 * 3600 - Math.max(0, ex.left)), resp: ex.resp, auto: !!auto};
+  (ST.att[ex.id] = ST.att[ex.id] || []).push(att);
+  ST.att[ex.id] = ST.att[ex.id].slice(-8);
+  ST.lastRes = {id: ex.id, t: att.t};
+  EX = null; ST.inprog = null; save(true);
+  location.hash = 'result'; if (location.hash === '#result') viewResult();
+}
+function viewResult() {
+  const lr = ST.lastRes; if (!lr || !ST.att[lr.id]) { location.hash = 'mocks'; return; }
+  const att = ST.att[lr.id].find(a => a.t === lr.t) || ST.att[lr.id].slice(-1)[0];
+  const kind = lr.id.startsWith('mock') ? 'mock' : 'past';
+  const {title, qs} = examQuestions(kind, lr.id);
+  const s = scoreExam({qids: qs.map(q => q.id), resp: att.resp});
+  const corr = s.rows.filter(x => x.r.st === 'correct').length, wr = s.rows.filter(x => x.r.st === 'wrong').length;
+  const neg = s.rows.filter(x => x.r.st === 'wrong').reduce((a, x) => a - x.r.m, 0);
+  const secs = D.order.concat(['mixed']).filter(k => s.by[k]);
+  let h = `<p><a href="${kind === 'mock' ? '#mocks' : '#past'}">← ${kind === 'mock' ? 'Mock exams' : 'Past papers'}</a></p><h1>${esc(title)} — result</h1>
+  <div class="hero" style="align-items:start">
+    <div><div class="big">${s.score.toFixed(2)} <span class="mute" style="font-size:.5em">/ ${s.max}</span></div>
+      <div class="stats"><div class="stat"><b>${corr}</b><span class="small mute">correct</span></div><div class="stat"><b>${wr}</b><span class="small mute">wrong</span></div><div class="stat"><b>${s.rows.length - corr - wr}</b><span class="small mute">not answered</span></div><div class="stat"><b>−${neg.toFixed(2)}</b><span class="small mute">negative marks</span></div><div class="stat"><b>${hms(att.used)}</b><span class="small mute">time used${att.auto ? ' (auto-submitted)' : ''}</span></div></div></div>
+    <div class="card scroll"><table class="stack"><thead><tr><th>Section</th><th class="n">Correct</th><th class="n">Wrong</th><th class="n">Marks</th></tr></thead><tbody>
+      ${secs.map(k => { const b = s.by[k]; return `<tr><td>${esc(secName(k))}${barHTML(b.max ? Math.max(0, b.m) / b.max : 0)}</td><td class="n">${b.c}/${b.n}</td><td class="n">${b.w}</td><td class="n">${b.m.toFixed(2)} / ${b.max}</td></tr>`; }).join('')}
+    </tbody></table></div>
+  </div>
+  <div class="row" style="justify-content:space-between"><h2 style="margin:0">Review every question</h2><label class="row"><input type="checkbox" id="onlyw" style="width:20px;height:20px"> Show only wrong and unanswered</label></div>
+  <div id="rv">`;
+  s.rows.forEach(({q, r}, i) => {
+    const chip = r.st === 'correct' ? '<span class="chip ok">Correct +' + q.marks + '</span>' : r.st === 'wrong' ? `<span class="chip bad">Wrong ${r.m ? r.m.toFixed(2) : '0'}</span>` : r.st === 'dropped' ? '<span class="chip">Dropped (marks to all)</span>' : '<span class="chip">Not answered</span>';
+    h += `<details class="rv" data-st="${r.st}"><summary><b>Q${i + 1}</b> ${chip} <span class="small mute">${esc(secName(q.sec))} › ${esc(topName(q.sec, q.topic))} · ${typeLabel(q)} · your answer: ${esc(att.resp[q.id] ?? '—')}</span></summary><div data-i="${i}"></div></details>`;
+  });
+  render(h + '</div>');
+  app.querySelectorAll('details.rv').forEach(d => d.addEventListener('toggle', () => {
+    const box = d.querySelector('[data-i]'); if (!d.open || box.dataset.done) return;
+    const {q, r} = s.rows[+box.dataset.i];
+    box.innerHTML = qBodyHTML(q, att.resp[q.id], {lock: true, show: true}) + verdictHTML(r) + explHTML(q);
+    box.dataset.done = 1; math(box); hydrate(box);
+  }));
+  $('#onlyw').onchange = e => app.querySelectorAll('details.rv').forEach(d => d.hidden = e.target.checked && (d.dataset.st === 'correct' || d.dataset.st === 'dropped'));
+}
+
+/* ---------------- progress ---------------- */
+function viewProgress() {
+  const rows = [];
+  for (const s of D.order) for (const tk of Object.keys(D.topics[s].topics)) { const a = acc(poolFor(s, tk, 'all')); rows.push({s, tk, a}); }
+  const tried = rows.filter(r => r.a.n >= 3).sort((x, y) => x.a.p - y.a.p);
+  const hist = Object.entries(ST.att).flatMap(([id, l]) => l.map(a => ({id, ...a}))).sort((a, b) => a.t - b.t);
+  let h = `<h1>Your progress</h1><p class="mute">Saved ${dbRef ? 'to your account, so it follows you to your phone and other devices' : 'in this browser'}.</p>
+  <h2>By subject</h2><div class="card">`;
+  for (const s of D.order) { const a = acc(poolFor(s, null, 'all')); h += `<div class="toprow"><b>${esc(D.topics[s].name)}</b>${barHTML(a.p)}<span class="small mute">${a.n ? Math.round(a.p * 100) + '% of ' + a.n : 'not started'}</span></div>`; }
+  h += `</div><h2 style="margin-top:24px">Weakest topics</h2><div class="card">${tried.length ? tried.slice(0, 8).map(r => `<div class="toprow"><a href="#topic-${r.s}-${r.tk}">${esc(topName(r.s, r.tk))}</a>${barHTML(r.a.p)}<span class="small mute">${Math.round(r.a.p * 100)}% of ${r.a.n}</span></div>`).join('') : '<p class="mute">Try at least 3 questions in a topic to see it here.</p>'}</div>
+  <h2 style="margin-top:24px">Mock and paper scores</h2><div class="card">${hist.length ? hist.map(a => `<div class="toprow"><span>${esc(a.id.startsWith('mock') ? 'Mock ' + a.id.slice(4) : a.id.replace('past-', 'GATE ').replace(/-(\d)$/, ' set $1'))} <span class="small mute">${new Date(a.t).toLocaleDateString()}</span></span>${barHTML(Math.max(0, a.score) / a.max)}<span class="small">${a.score.toFixed(2)} / ${a.max}</span></div>`).join('') : '<p class="mute">No mocks taken yet.</p>'}</div>
+  <div class="row" style="margin-top:24px"><button class="btn" id="reset">Reset all progress</button></div>`;
+  render(h);
+  $('#reset').onclick = () => {
+    const m = modal('<h2>Reset all progress?</h2><p>This clears every answer, score and unfinished exam on all your devices.</p><div class="row" style="justify-content:flex-end"><button class="btn" id="mc">Cancel</button><button class="btn acc" id="mg">Reset</button></div>');
+    $('#mc', m).onclick = closeModal;
+    $('#mg', m).onclick = () => { closeModal(); ST = blank(); EX = null; save(true); viewProgress(); };
+  };
+}
+
+init();
+}
+</script>
+</body>
+</html>
