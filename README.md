@@ -1,4 +1,4 @@
-# GATE 2028 EC mock exam
+# GATE exam
 
 A static, no-backend practice app for the GATE Electronics & Communication (EC) paper: one HTML page that loads JSON question banks.
 
